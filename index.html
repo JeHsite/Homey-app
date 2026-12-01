@@ -549,6 +549,14 @@ body[data-compact="1"] main { gap: .75rem; }
   .ent-hub-panel.soon { cursor: default; }
   .ent-hub-panel.soon .ent-hub-media { filter: grayscale(.6); opacity: .6; }
   .ent-hub-media { position: absolute; inset: 0; z-index: 0; }
+  /* מסך הכניסה: סלון בשעת ערב (Unsplash), כהה מספיק כדי שהכרטיס יבלוט, עם זכוכית מטושטשת על הכרטיס */
+  .ent-login-bg { position: relative; isolation: isolate; }
+  .ent-login-bg::before { content: ""; position: fixed; inset: 0; z-index: -2; background-color: #0A0D13; background-position: center; background-size: cover; background-repeat: no-repeat;
+    background-image: url(assets/bg/login-v1-1080.webp); background-image: image-set(url(assets/bg/login-v1-1080.avif) type("image/avif"), url(assets/bg/login-v1-1080.webp) type("image/webp")); }
+  @media (min-width: 900px) { .ent-login-bg::before { background-image: url(assets/bg/login-v1-1920.webp); background-image: image-set(url(assets/bg/login-v1-1920.avif) type("image/avif"), url(assets/bg/login-v1-1920.webp) type("image/webp")); } }
+  @media (min-width: 1900px) { .ent-login-bg::before { background-image: url(assets/bg/login-v1-2560.webp); background-image: image-set(url(assets/bg/login-v1-2560.avif) type("image/avif"), url(assets/bg/login-v1-2560.webp) type("image/webp")); } }
+  .ent-login-bg::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(10,13,19,.45), rgba(10,13,19,.88)); }
+  .ent-login-bg > .ent-card { background: color-mix(in srgb, var(--navy-panel, #121722) 80%, transparent); -webkit-backdrop-filter: blur(16px) saturate(1.15); backdrop-filter: blur(16px) saturate(1.15); box-shadow: 0 24px 60px rgba(0,0,0,.45); }
   .ent-hub-media img { width: 100%; height: 100%; object-fit: cover; object-position: center; opacity: 0; transition: opacity 260ms cubic-bezier(0.23,1,0.32,1), transform 500ms cubic-bezier(0.23,1,0.32,1); }
   .ent-hub-media img.loaded { opacity: 1; }
   /* עד שהתמונות האמיתיות מגיעות: הילה בצבע המערך משמאל והסמל הקיים, באותה הרכבה של התמונה */
@@ -3937,12 +3945,13 @@ function HubGlyph({
 /* ---- תמונות לוחות דף הבית ----
  * מקור: מאסטר 4K 16:9 מ-OpenArt (מחוץ לפרויקט), חיתוך ל-2:1 וייצוא AVIF+WebP ברוחבים HUB_IMG_W לתיקייה assets/hub.
  * img: null = ממלא מקום (הילה בצבע המערך + הסמל). מחליפים לשם הבסיס כשהקבצים בפנים, ומעלים גרסה (v2) כשמחליפים תמונה. */
+// התמונות מ-Unsplash (רישיון Unsplash: שימוש מסחרי חופשי, בלי חובת קרדיט). מקורות: assets/CREDITS.md
 const HUB_ART = {
-  economy: { img: null },
-  tasks: { img: null },
-  shopping: { img: null },
-  trips: { img: null },
-  goals: { img: null }
+  economy: { img: 'economy-v1' },
+  tasks: { img: 'tasks-v1' },
+  shopping: { img: 'shopping-v1' },
+  trips: { img: 'trips-v1' },
+  goals: { img: 'goals-v1' }
 };
 const HUB_IMG_W = [720, 1080, 1440, 1920];
 const HUB_IMG_SIZES = '(min-width: 768px) 760px, calc(100vw - 32px)';
@@ -4522,7 +4531,7 @@ function LoginScreen({
   };
   if (revealCode) {
     return /*#__PURE__*/React.createElement("div", {
-      className: "ent-root min-h-screen flex items-center justify-center px-4",
+      className: "ent-root ent-login-bg min-h-screen flex items-center justify-center px-4",
       dir: "rtl"
     }, /*#__PURE__*/React.createElement("div", {
       className: "ent-card p-8 w-full max-w-sm text-center"
@@ -4558,7 +4567,7 @@ function LoginScreen({
   }
   if (resetMode) {
     return /*#__PURE__*/React.createElement("div", {
-      className: "ent-root min-h-screen flex items-center justify-center px-4",
+      className: "ent-root ent-login-bg min-h-screen flex items-center justify-center px-4",
       dir: "rtl"
     }, /*#__PURE__*/React.createElement("div", {
       className: "ent-card p-8 w-full max-w-sm"
@@ -4623,7 +4632,7 @@ function LoginScreen({
     }, "חזרה להתחברות"))));
   }
   return /*#__PURE__*/React.createElement("div", {
-    className: "ent-root min-h-screen flex items-center justify-center px-4",
+    className: "ent-root ent-login-bg min-h-screen flex items-center justify-center px-4",
     dir: "rtl"
   }, /*#__PURE__*/React.createElement("div", {
     className: "ent-card p-8 w-full max-w-sm"
